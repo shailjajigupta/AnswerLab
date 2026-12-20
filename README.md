@@ -1,0 +1,156 @@
+# AnswerLab
+
+[![CI](https://github.com/YOUR_GITHUB_USER/answerlab/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USER/answerlab/actions/workflows/ci.yml)
+
+**RAG Answer Quality Lab**: a retrieval-augmented Q&A system over 24 public documents, and an
+evaluation harness that measures *retrieval hit-rate* and *answer faithfulness*, then
+explains what failed. No LLM framework: every stage is implemented in this repository.
+
+- **Live demo:** _add your Hugging Face Space URL after deploying (docs/DEPLOY.md)_
+- **Write-up, what failed and why:** [docs/WRITEUP.md](docs/WRITEUP.md)
+- **Results table:** [results/RESULTS.md](results/RESULTS.md) (generated, see "Results")
+
+## What it measures
+
+| Metric | Meaning |
+| --- | --- |
+| **Hit@K** | Share of answerable questions whose source passage is in the top K retrieved chunks. Also MRR@K. |
+| **Faithfulness (judge)** | Share of answer *claims* that the passages the answer cites actually support, decided by an LLM judge. Catches a hallucination that wears a citation. |
+| Faithfulness (citation coverage) | Share of sentences carrying a valid `[n]` citation. A cheap structural proxy; it cannot see a wrong claim. Reported next to the judge score so the gap is visible. |
+| Hallucinated answers | Share of answers with at least one unsupported or contradicted claim. |
+| Abstention | Share of unanswerable questions the system refuses (`INSUFFICIENT_CONTEXT`), and share of answerable ones it wrongly refuses. |
+| Judge calibration | Agreement and Cohen's kappa between the judge and your own labels on a sample of claims. A judge number without this is an opinion. |
+| Closed-book baseline | Share of questions the model answers with *no* retrieval. Those questions cannot test RAG. |
+
+## Quick start
+
+Requires Python 3.12+.
+
+```bash
+python -m venv .venv && source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[ingest,index,analysis,demo,dev]"
+cp .env.example .env                                       # then add your API keys
+```
+
+You need an OpenAI-compatible **embedding** endpoint and **LLM** endpoint (hosted free tiers
+work; so does a local Ollama). `.env.example` documents every setting. For a trustworthy
+faithfulness number, set a separate, stronger `ANSWERLAB_JUDGE_MODEL`.
+
+### 1. Corpus
+
+```bash
+python scripts/fetch_corpus.py --check     # do all 24 URLs still resolve? fix or drop any that fail
+python scripts/fetch_corpus.py             # download into data/documents/
+python scripts/fetch_corpus.py --lock      # pin SHA-256 hashes so the corpus is reproducible
+```
+
+The corpus is NIST publications (US government works, free to redistribute). Questions on
+well-known documents risk being answered from the model's memory, which is why the
+closed-book baseline below exists.
+
+### 2. Ingest and index
+
+```bash
+answerlab ingest --source data/documents --preset small      # also: medium, large
+answerlab ingest --source data/documents --preset medium
+answerlab ingest --source data/documents --preset large
+answerlab index --spec small-500
+answerlab index --spec medium-800
+answerlab index --spec large-1200
+answerlab ask "What are the core functions of the NIST Cybersecurity Framework 2.0?"
+```
+
+### 3. Build the evaluation set
+
+```bash
+answerlab draft-dataset --per-doc 3 --unanswerable 8      # -> data/eval/dataset.draft.json
+```
+
+A model drafts each question from a real chunk, and a draft is kept only if its supporting
+sentence appears **verbatim** in that chunk. Drafts are still unverified: read every case, fix or
+delete it, remove the `DRAFT:` marker from `notes`, and save the file as `data/eval/dataset.json`
+(aim for 60+ cases, at least 20% unanswerable). `evaluate` warns while any draft remains.
+Check each unanswerable draft by searching the corpus for the answer.
+
+### 4. Evaluate
+
+```bash
+answerlab closed-book                          # what does the model already know?
+answerlab experiment --judge                   # chunk size x top-K grid, with the faithfulness judge
+answerlab evaluate --spec small-500 --top-k 5 --judge   # a single configuration
+```
+
+### 5. Calibrate the judge, report, analyse failures
+
+```bash
+answerlab calibrate --export 30                # writes data/eval/judge_labels.json
+#   label each row's human_verdict by hand BEFORE reading judge_verdict
+answerlab calibrate --score                    # agreement and kappa
+answerlab report                               # results/RESULTS.md, results.csv, results/runs/
+answerlab failures --out results/failures.md   # bucketed failures for the write-up
+```
+
+Then write [docs/WRITEUP.md](docs/WRITEUP.md) from `results/failures.md`, reading the saved
+answers, not just the counts.
+
+### 6. Demo
+
+```bash
+python app.py                                  # http://localhost:7860
+python scripts/build_space.py --spec small-500 # package for Hugging Face; see docs/DEPLOY.md
+```
+
+## Results
+
+`results/RESULTS.md` is generated by `answerlab report` from the saved runs and is **not yet
+generated in this checkout**: it needs your API keys and the corpus. Each row is one
+(chunk size, K) configuration; every number can be audited from the raw runs in
+`results/runs/`, which keep every answer, citation and retrieved chunk.
+
+## Architecture
+
+```
+documents -> ingest -> pages -> chunking -> chunks -> index -> retrieval
+                                                              |
+         report <- evaluation (+ judge) <- generation <-------+
+```
+
+| Package | Responsibility |
+| --- | --- |
+| `answerlab.ingest` | PDF, text, markdown extraction, normalisation, discovery |
+| `answerlab.chunking` | Token windows with page provenance; presets 500 / 800 / 1200 tokens |
+| `answerlab.embeddings` | OpenAI-compatible embedding client with batching, retries, rate limiting |
+| `answerlab.retrieval` | ChromaDB index per chunking config, embed-once indexing, top-K search |
+| `answerlab.generation` | Prompt, chat client, citation validation, deterministic abstention |
+| `answerlab.evaluation` | Dataset, metrics, **claim-level judge**, calibration, failure buckets, report, closed-book, drafting |
+| `answerlab.web`, `app.py` | Demo service with rate limits, and the Gradio page |
+| `answerlab.cli` | Command line |
+
+## Tests
+
+```bash
+pytest            # fake servers on localhost; no paid endpoint is ever called
+ruff check . && mypy
+```
+
+The first run downloads the `cl100k_base` tokenizer vocabulary, so it needs internet access.
+
+## Limitations
+
+- Faithfulness by judge is an LLM's opinion. Its agreement with a human on your sample is the
+  honest measure of how far to trust it; a judge from the same model family as the answerer
+  tends to be lenient.
+- Token F1 grades wording against reference answers, not truth; read the saved answers.
+- Retrieval is one dense vector search: no reranker, hybrid keyword search or query rewriting.
+- PDF extraction follows the page layout: tables and multi-column pages extract poorly, and
+  scanned pages produce no text.
+- Chunk sizes are counted with `cl100k_base`, an approximation for other models' tokenizers.
+- Metrics measure this corpus and this question set, not RAG in general.
+
+## Credits and licence
+
+MIT licence, see [LICENSE](LICENSE). Built on the `ragbench` codebase by
+[aklid01](https://github.com/aklid01/ragbench) (MIT): ingestion, chunking, embedding, retrieval,
+generation, the base metrics and experiment runner. Added here: the claim-level faithfulness
+judge and its calibration, Hit@K reporting, failure bucketing, the closed-book baseline, dataset
+drafting with a verbatim check, the NIST corpus manifest, and the demo.

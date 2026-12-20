@@ -1,0 +1,173 @@
+{
+  "_comment": "Public documents fetched by scripts/fetch_corpus.py. NIST publications are US government works. URLs were written from memory and NOT verified from the build sandbox: run `python scripts/fetch_corpus.py --check` first, fix or drop any that fail, then `--lock` to pin SHA-256 hashes.",
+  "documents": [
+    {
+      "file_name": "nist-ai-rmf-1-0.pdf",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-adversarial-ml-ai-100-2e2023.pdf",
+      "title": "Adversarial Machine Learning: Taxonomy and Terminology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-csf-2-0.pdf",
+      "title": "Cybersecurity Framework 2.0",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-csf-1-1.pdf",
+      "title": "Framework for Improving Critical Infrastructure Cybersecurity v1.1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04162018.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-61r2-incident-handling.pdf",
+      "title": "SP 800-61r2 Computer Security Incident Handling Guide",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-218-ssdf.pdf",
+      "title": "SP 800-218 Secure Software Development Framework",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-207-zero-trust.pdf",
+      "title": "SP 800-207 Zero Trust Architecture",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-40r4-patch-management.pdf",
+      "title": "SP 800-40r4 Enterprise Patch Management Planning",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-30r1-risk-assessment.pdf",
+      "title": "SP 800-30r1 Guide for Conducting Risk Assessments",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-37r2-rmf.pdf",
+      "title": "SP 800-37r2 Risk Management Framework",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-88r1-media-sanitization.pdf",
+      "title": "SP 800-88r1 Guidelines for Media Sanitization",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-92-log-management.pdf",
+      "title": "SP 800-92 Guide to Computer Security Log Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-115-security-testing.pdf",
+      "title": "SP 800-115 Technical Guide to Information Security Testing",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-34r1-contingency-planning.pdf",
+      "title": "SP 800-34r1 Contingency Planning Guide",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-145-cloud-definition.pdf",
+      "title": "SP 800-145 The NIST Definition of Cloud Computing",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-144-public-cloud-security.pdf",
+      "title": "SP 800-144 Guidelines on Security and Privacy in Public Cloud Computing",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-144.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-146-cloud-synopsis.pdf",
+      "title": "SP 800-146 Cloud Computing Synopsis and Recommendations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-146.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-162-abac.pdf",
+      "title": "SP 800-162 Guide to Attribute Based Access Control",
+      "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-162.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-190-containers.pdf",
+      "title": "SP 800-190 Application Container Security Guide",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-63-3-digital-identity.pdf",
+      "title": "SP 800-63-3 Digital Identity Guidelines",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-63b-authentication.pdf",
+      "title": "SP 800-63B Authentication and Lifecycle Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-57pt1r5-key-management.pdf",
+      "title": "SP 800-57 Part 1 Rev 5 Recommendation for Key Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-128-config-management.pdf",
+      "title": "SP 800-128 Guide for Security-Focused Configuration Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    },
+    {
+      "file_name": "nist-sp-800-137-continuous-monitoring.pdf",
+      "title": "SP 800-137 Information Security Continuous Monitoring",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf",
+      "sha256": null,
+      "license": "US government work (NIST)"
+    }
+  ]
+}
